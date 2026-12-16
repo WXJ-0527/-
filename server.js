@@ -7,6 +7,8 @@ const { openStore, ApiError } = require('./server/store')
 const maxBytes = 16 * 1024
 const fields = new Map([
   ['add', ['id', 'temp', 'sugar', 'qty']],
+  ['batchAdd', ['lines', 'requestId']],
+  ['restock', ['storeId', 'id', 'qty', 'requestId']],
   ['qty', ['key', 'qty']],
   ['clear', []],
   ['store', ['storeId']],
@@ -36,7 +38,8 @@ function validate(data) {
   }
   for (const name of allowed) {
     if (!Object.hasOwn(action, name)) continue
-    const valid = name === 'qty' ? Number.isSafeInteger(action[name]) : typeof action[name] === 'string'
+    const valid = name === 'qty' ? Number.isSafeInteger(action[name])
+      : name === 'lines' ? Array.isArray(action.lines) : typeof action[name] === 'string'
     if (!valid) throw new ApiError(400, '请检查操作参数的数据类型。')
   }
   return { version, action }

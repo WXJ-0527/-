@@ -1,6 +1,6 @@
 {
   "name": "daybreak-coffee",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "初醒咖啡 · 原生微信小程序与本地智能选饮",
   "scripts": {

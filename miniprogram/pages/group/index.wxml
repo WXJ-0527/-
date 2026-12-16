@@ -1,0 +1,47 @@
+<view class="screen {{ready ? 'reserve' : ''}}">
+  <view class="team-heading between">
+    <view class="row brandline"><image src="/assets/spark-on.png" class="icon" /> DAYBREAK AI</view>
+    <text class="sub">{{shop}} · 自取</text>
+  </view>
+  <view class="h1">大家想喝什么？</view>
+  <view class="sub tiny-top">用逗号隔开每种饮品，最多 8 组、20 杯。可写总预算。</view>
+  <view class="panel board">
+    <textarea class="request" value="{{query}}" maxlength="240" bindinput="input" placeholder="一杯热生椰拿铁少糖，两杯无糖冰美式，预算 45 元" />
+    <view class="between"><button class="sub" bindtap="clear">清空</button><button class="action" bindtap="plan" disabled="{{busy}}">生成点单清单</button></view>
+  </view>
+  <view wx:if="{{warning}}" class="alert">{{warning}}</view>
+  <view wx:if="{{!ready}}">
+    <view class="h3 section-label">试试这些组合</view>
+    <view wx:for="{{samples}}" wx:key="title" class="panel sample" data-text="{{item.text}}" bindtap="sample">
+      <view class="between"><view class="h3">{{item.title}}</view><view class="arrow"></view></view>
+      <view class="sub tiny-top">{{item.text}}</view>
+    </view>
+  </view>
+  <view wx:if="{{ready}}">
+    <view class="between section-label"><text class="h2">清单 · {{count}} 杯</text><text class="badge" wx:if="{{budgetText}}">预算 ¥{{budgetText}}</text></view>
+    <view class="panel items">
+      <view wx:for="{{lines}}" wx:key="key" class="row group-line">
+        <image class="line-image" mode="aspectFill" src="/assets/{{item.id}}.jpg" />
+        <view class="grow">
+          <view class="h3">{{item.name}}</view>
+          <view bindtap="edit" class="change row" data-idx="{{index}}">{{item.temp}}饮 · {{item.sugar}} <view class="arrow"></view></view>
+          <view class="amount">¥{{item.linePrice}}</view>
+        </view>
+        <view class="stepper">
+          <button bindtap="alter" data-idx="{{index}}" data-by="-1">−</button><text>{{item.qty}}</text>
+          <button class="plus" bindtap="alter" data-idx="{{index}}" data-by="1">+</button>
+        </view>
+      </view>
+      <view class="rule"></view>
+      <view class="between"><text class="sub">本次新增 · 券前</text><text class="h3">¥{{priced}}</text></view>
+      <view wx:if="{{existing}}" class="sub tiny-top">购物袋已有 {{existing}} 杯，结算时与本次清单一起用券。</view>
+      <view wx:if="{{!blocked}}" class="between tiny-top"><text class="sub">合并购物袋后预计节省</text><text class="warm">− ¥{{saving}}</text></view>
+    </view>
+    <view class="sub">{{note}} 预算按本次新增饮品的券前金额计算，最终价格以结算页为准。</view>
+    <view class="fixed between">
+      <view><view class="sub">整袋预计实付</view><view class="price">{{blocked ? '待调整' : '¥' + combined}}</view></view>
+      <button class="action add-all" bindtap="addAll" disabled="{{blocked || busy}}">全部加入并结算</button>
+    </view>
+  </view>
+  <view class="sub mtop">无糖指不额外加糖。过敏原和交叉接触风险请向门店确认。</view>
+</view>

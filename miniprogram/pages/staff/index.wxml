@@ -9,7 +9,7 @@
     <view><view>已售杯数</view><view class="metric">{{cups}}</view></view>
     <view><view>已完成订单</view><view class="metric">{{done}}</view></view>
   </view>
-  <view class="h2 section-label">制作队列 · {{open.length}}</view>
+  <view class="between section-label"><view class="h2">制作队列 · {{open.length}}</view><button class="soft small" bindtap="manager">经营看板<view class="arrow"></view></button></view>
   <view class="panel sub" wx:if="{{!open.length}}">本店暂无待处理订单，可切换门店查看。</view>
   <view class="panel" wx:for="{{open}}" wx:key="id">
     <view class="between"><view class="h2">{{item.pickupCode}} <text class="sub">{{item.time}}</text></view><text class="badge">{{item.status}}</text></view>

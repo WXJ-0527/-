@@ -74,12 +74,12 @@ function build(input = source) {
 <aside id="showcase" aria-label="体验指南">
   <div class="wordmark"><img src="${assets['assets/sun.png']}" alt=""> DAYBREAK COFFEE</div>
   <h1>初醒咖啡</h1>
-  <p class="intro-copy">说说你今天想喝什么，让 AI 从门店现有的饮品中帮你选一杯。</p>
+  <p class="intro-copy">用一句话点齐同事的咖啡，再从店长的视角，看看这笔订单如何影响营业额和库存。</p>
   <div class="tryout">
-    <p class="lead">试试这样点单</p>
-    <div class="demo-line"><span>01</span><div><b>告诉 AI 你的口味</b><p>打开「AI 选饮」，试试“不加牛奶，想喝热的，有椰香”。</p></div></div>
-    <div class="demo-line"><span>02</span><div><b>确认规格，用券结算</b><p>选择生椰拿铁，加入购物袋。新人券可把 18 元的订单减至 13 元。</p></div></div>
-    <div class="demo-line"><span>03</span><div><b>切换到店员视角</b><p>在订单页点击「演示门店处理」，完成制作和取餐核验。</p></div></div>
+    <p class="lead">选择一个场景，开始体验</p>
+    <button class="demo-line" data-launch="group"><span>01</span><div><b>AI 多人点单</b><p>一杯少糖热生椰、两杯无糖冰美式，45 元的预算够吗？</p></div><i>↗</i></button>
+    <button class="demo-line" data-launch="staff"><span>02</span><div><b>门店制作队列</b><p>完成一笔模拟下单，再接单制作，核对取餐号。</p></div><i>↗</i></button>
+    <button class="demo-line" data-launch="manager"><span>03</span><div><b>店长经营看板</b><p>点选柱形图查看当日明细，按最近 7 天的销量补货。</p></div><i>↗</i></button>
   </div>
   <div class="simulator"><i></i> 微信小程序交互预览　·　模拟支付，不会扣款</div>
 </aside>

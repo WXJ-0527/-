@@ -125,6 +125,11 @@ function life() {
       } finally { this.setData({ busy: false }) }
     },
     chooseStore() { chooseStore(this) },
+    group() { wx.navigateTo({ url: '/pages/group/index' }) },
+    manager() {
+      const storeId = this.branch || state().storeId
+      wx.navigateTo({ url: '/pages/manager/index?storeId=' + storeId })
+    },
     backMenu() { wx.switchTab({ url: '/pages/menu/index' }) },
     staff() { wx.navigateTo({ url: '/pages/staff/index' }) }
   }

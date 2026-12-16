@@ -6,7 +6,9 @@
     "pages/me/index",
     "pages/product/index",
     "pages/checkout/index",
-    "pages/staff/index"
+    "pages/staff/index",
+    "pages/group/index",
+    "pages/manager/index"
   ],
   "window": {
     "navigationBarBackgroundColor": "#fffdf9",

@@ -378,6 +378,15 @@ module.exports = function boot(bundle) {
     else if (stack.length > 1) back()
   })
   new ResizeObserver(measure).observe(region)
+  document.querySelectorAll('[data-launch]').forEach(shortcut => {
+    shortcut.onclick = () => {
+      if (dismiss) dismiss()
+      const url = '/pages/' + shortcut.dataset.launch + '/index'
+      if (current().route === url.slice(1)) { scroll.scrollTop = 0; return }
+      wx.switchTab({url:'/pages/menu/index'})
+      wx.navigateTo({url})
+    }
+  })
   load('app.js')
   navigate({ url: '/' + config.pages[0] }, true)
 }

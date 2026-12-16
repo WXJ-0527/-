@@ -11,9 +11,13 @@
 .banner-desc { font-size:24rpx; font-weight:500; color:#68452b; margin-top:4rpx; }
 .banner-link { font-weight:600; font-size:24rpx; color:#8e3515; margin-top:28rpx; }
 .banner-link .arrow { width:12rpx; height:12rpx; }
-.ai-entry { margin-top:19rpx; padding:23rpx 27rpx; background:#fff6eb; color:#9c431b; border:1rpx solid #f3ddc5; border-radius:24rpx; }
-.ai-entry .icon { margin-right:13rpx; }
-.ai-entry .grow { font-size:24rpx; color:#92694c; margin-left:22rpx; }
+.assistants { margin-top:20rpx; }
+.ai-entry,.group-entry { background:#fff7ed; color:#7a3218; border:1rpx solid #f1dcc7; border-radius:24rpx; padding:19rpx 21rpx; width:48.5%; }
+.assistants .icon { margin-right:17rpx; width:44rpx; height:44rpx; }
+.assistants .mini { color:#916748; margin-top:4rpx; }
+.assistants .arrow { width:12rpx; height:12rpx; }
+.group-entry { background:#fffdf9; border-color:#e8e1d8; color:#413527; }
+.group-entry .mini { color:#837264; }
 .categories { margin:27rpx 0 20rpx; }
 .categories button { font-size:26rpx; color:#736c64; height:64rpx; padding:0 15rpx; border-radius:60rpx; }
 .categories .active { color:white; background:#312b24; padding:0 27rpx; font-weight:650; }

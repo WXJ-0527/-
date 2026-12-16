@@ -25,7 +25,7 @@ function initialState() {
   return {
     storeId, stockByStore, stock: stockByStore[storeId],
     coupons: COUPONS.map(item => Object.assign({}, item)),
-    cart: [], orders: []
+    cart: [], orders: [], stockLog: [], batchReceipts: []
   }
 }
 
@@ -39,6 +39,102 @@ function checkQty(qty, allowZero) {
   if (!Number.isSafeInteger(qty) || qty < (allowZero ? 0 : 1) || qty > 99) {
     fail('QTY', '请选择有效的整数杯数')
   }
+}
+
+function requestNumber(value) {
+  if (typeof value !== 'string' || !value.trim() || value.length > 128) {
+    fail('REQUEST_ID', '缺少有效的操作请求编号')
+  }
+  return value.trim()
+}
+
+function eventTime(value) {
+  if (!Number.isSafeInteger(value) || value < 0 || value > 8640000000000000) {
+    fail('TIME', '操作时间无效')
+  }
+  return value
+}
+
+function onlyFields(input, allowed) {
+  if (!input || typeof input !== 'object' || Array.isArray(input) ||
+      Object.keys(input).some(key => !allowed.includes(key))) {
+    fail('FIELDS', '操作包含不支持的字段，请检查规格和数量')
+  }
+}
+
+// Only the command payload identifies an intent. A retry can have a later
+// timestamp and a different property order, but cannot change a single line.
+function effectKey(action) {
+  const id = requestNumber(action.requestId)
+  let values
+  if (action.type === 'batchAdd') {
+    onlyFields(action, ['type', 'requestId', 'now', 'lines'])
+    if (!Array.isArray(action.lines) || !action.lines.length || action.lines.length > 10) {
+      fail('BATCH', '一次请选择 1 至 10 条饮品规格')
+    }
+    let count = 0
+    values = []
+    for (let index = 0; index < action.lines.length; index++) {
+      const line = action.lines[index]
+      onlyFields(line, ['id', 'temp', 'sugar', 'qty'])
+      const product = productFor(line.id)
+      variant(product, line.temp, line.sugar)
+      checkQty(line.qty, false)
+      count += line.qty
+      if (count > 20) fail('BATCH', '一次批量加购最多 20 杯')
+      values.push([line.id, line.temp, line.sugar, line.qty])
+    }
+  } else if (action.type === 'restock') {
+    onlyFields(action, ['type', 'requestId', 'now', 'storeId', 'id', 'qty'])
+    if (!STORES.some(store => store.id === action.storeId)) fail('STORE', '未找到这家门店')
+    productFor(action.id)
+    checkQty(action.qty, false)
+    values = [action.storeId, action.id, action.qty]
+  } else fail('ACTION', '不支持此操作')
+  return { id, signature: JSON.stringify(values) }
+}
+
+function checkReceipt(state, type, requestId, signature) {
+  // Older local snapshots contain orders only. Do not invalidate an existing bag.
+  const batch = (state.batchReceipts || []).find(row => row.requestId === requestId)
+  const entry = (state.stockLog || []).find(row => row.requestId === requestId)
+  if (batch && type === 'batchAdd' && batch.signature === signature) return true
+  if (entry && type === 'restock' &&
+      JSON.stringify([entry.storeId, entry.id, entry.qty]) === signature) return true
+  if (batch || entry || (type !== 'checkout' && state.orders.some(row => row.requestId === requestId))) {
+    fail('REQUEST_CONFLICT', '该请求编号已用于其他操作，请重新确认')
+  }
+  return false
+}
+
+function applyEffect(state, action) {
+  const { id: requestId, signature } = effectKey(action)
+  if (checkReceipt(state, action.type, requestId, signature)) return state
+  const at = eventTime(action.now)
+  if (action.type === 'batchAdd') {
+    // addDrink is pure. Publish only the final bag, after every variant has
+    // passed stock checks against the existing bag and all preceding lines.
+    const next = action.lines.reduce(addDrink, state)
+    const receipt = { requestId, signature, at }
+    return Object.assign({}, next, { batchReceipts: [receipt].concat(state.batchReceipts || []) })
+  }
+  const { id, storeId, qty } = action
+  // The manager can inspect another branch without changing the customer's
+  // pickup store. Only synchronize the flat stock view for the active branch.
+  const active = storeId === state.storeId
+  const source = active ? state.stock : state.stockByStore[storeId]
+  const before = source[id]
+  const after = before + qty
+  if (!Number.isSafeInteger(before) || before < 0 || after > 999) {
+    fail('STOCK', '补货后单品库存不能超过 999 杯')
+  }
+  const branch = Object.assign({}, source, { [id]: after })
+  const stockByStore = Object.assign({}, state.stockByStore, { [storeId]: branch })
+  const entry = { id, storeId, qty, before, after, at, requestId }
+  return Object.assign({}, state, {
+    stock: active ? branch : state.stock, stockByStore,
+    stockLog: [entry].concat(state.stockLog || [])
+  })
 }
 
 // Rebuild prices from the menu and check total demand across *all* variants of a drink.
@@ -132,16 +228,12 @@ function changeStock(state, order, direction) {
 }
 
 function checkout(state, action) {
-  if (typeof action.requestId !== 'string' || !action.requestId.trim() || action.requestId.length > 128) {
-    fail('REQUEST_ID', '缺少有效的下单请求编号')
-  }
-  const requestId = action.requestId.trim()
+  const requestId = requestNumber(action.requestId)
+  checkReceipt(state, action.type, requestId)
   // Retry may arrive after the bag was cleared, changed or even after cancellation.
   if (state.orders.some(order => order.requestId === requestId)) return state
   if (!state.cart.length) fail('EMPTY', '请先选择饮品')
-  if (!Number.isSafeInteger(action.now) || action.now < 0 || action.now > 8640000000000000) {
-    fail('TIME', '订单时间无效')
-  }
+  eventTime(action.now)
   const note = action.note === undefined ? '' : action.note
   if (typeof note !== 'string' || note.trim().length > 100) fail('NOTE', '备注最多 100 个字符')
   const bill = quote(state, action.couponId)
@@ -180,6 +272,8 @@ function changeOrder(state, action) {
 function reduce(state, action) {
   switch (action && action.type) {
     case 'add': return addDrink(state, action)
+    case 'batchAdd':
+    case 'restock': return applyEffect(state, action)
     case 'qty': return setQuantity(state, action)
     case 'clear': return Object.assign({}, state, { cart: [] })
     case 'store': return selectStore(state, action.storeId)
@@ -190,4 +284,4 @@ function reduce(state, action) {
   }
 }
 
-module.exports = { initialState, reduce, quote }
+module.exports = { initialState, reduce, quote, effectKey }

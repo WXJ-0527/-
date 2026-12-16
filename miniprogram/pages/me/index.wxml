@@ -16,6 +16,9 @@
     </view>
   </view>
   <view class="panel menu-links">
+    <view class="row menu-row" bindtap="manager">
+      <image class="icon" src="/assets/sun.png" /><view class="grow">经营看板</view><text class="sub">营业趋势与补货</text><view class="arrow"></view>
+    </view>
     <view class="row menu-row" bindtap="chooseStore">
       <image class="icon" src="/assets/pin.png" /><view class="grow">自取门店</view><text class="sub">{{shop.name}}</text><view class="arrow"></view>
     </view>

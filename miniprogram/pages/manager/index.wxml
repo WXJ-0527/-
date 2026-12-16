@@ -1,0 +1,105 @@
+<view class="screen manager">
+  <view class="between">
+    <view class="h2 row" bindtap="pickStore">{{shop.name}}<view class="arrow"></view></view>
+    <button class="source {{includeDemo ? 'sample-on' : ''}}" bindtap="toggleDemo">
+      <view class="dot"></view>{{includeDemo ? '含样例订单' : '仅本次账号'}}
+    </button>
+  </view>
+  <view class="row hints">
+    <text class="grow">{{includeDemo ? '样例 ' + demoCount + ' 单 · 账号 ' + ownCount + ' 单' : '仅统计当前账号的模拟订单'}}</text>
+    <button class="why" bindtap="explain">指标口径<view class="arrow"></view></button>
+  </view>
+  <view class="summary-card">
+    <view class="between">
+      <view class="caption">净收款（元）</view>
+      <view class="row period">
+        <button wx:for="{{periods}}" wx:key="n" class="{{days === item.n ? 'on' : ''}}" data-days="{{item.n}}" bindtap="period">{{item.label}}</button>
+      </view>
+    </view>
+    <view class="row totals"><view class="revenue">{{revenue}}</view><view class="growth">{{growth}}</view></view>
+    <view class="between metrics">
+      <view><view class="caption">有效订单</view><view class="score">{{count}}</view></view>
+      <view><view class="caption">售出杯数</view><view class="score">{{cups}}</view></view>
+      <view><view class="caption">客单价</view><view class="score">¥{{average}}</view></view>
+    </view>
+  </view>
+  <view class="switcher">
+    <button wx:for="{{tabs}}" wx:key="*this" bindtap="changeTab" data-name="{{item}}" class="{{tab === item ? 'picked' : ''}}">{{item}}
+      <text wx:if="{{item === '库存' && low}}" class="num">{{low}}</text>
+    </button>
+  </view>
+  <view wx:if="{{tab === '概览'}}">
+    <view class="panel trend">
+      <view class="between"><view class="h3">收款趋势</view><text class="sub">{{periodStart}} — {{periodEnd}}</text></view>
+      <view class="chart {{dense ? 'dense' : ''}} {{single ? 'single' : ''}}">
+        <view class="grid-line grid-1"></view><view class="grid-line grid-2"></view>
+        <view wx:for="{{bars}}" wx:key="key" class="column {{selected === item.key ? 'focus' : ''}}" bindtap="day" data-key="{{item.key}}" aria-label="{{item.title}}">
+          <view class="column-fill" style="height:{{item.height}}%"></view>
+          <view class="tick" wx:if="{{item.tick}}">{{item.tick}}</view>
+        </view>
+      </view>
+      <view class="between focus-day" bindtap="detail">
+        <view><view class="h3">{{selectedDate}}　¥{{selectedTotal}}</view>
+          <view class="sub tiny-top">{{selectedCount}} 笔有效订单 · {{selectedCups}} 杯</view>
+        </view>
+        <view class="warm row mini">{{expanded ? '收起明细' : '订单明细'}}<view class="arrow"></view></view>
+      </view>
+      <view wx:if="{{expanded}}" class="details">
+        <view class="sub mtop" wx:if="{{!list.length}}">这一天还没有订单。</view>
+        <view class="between bill" wx:for="{{list}}" wx:key="id">
+          <view class="grow"><view class="row"><text class="bill-id">{{item.short}}</text><text class="sub">{{item.time}} · {{item.status}}</text></view>
+          <view class="sub tiny-top">{{item.description}}</view></view>
+          <view class="bill-value">{{item.price}}</view>
+        </view>
+      </view>
+      <view class="sub mtop">本期优惠 ¥{{discounts}} · 已取消 {{canceled}} 单，取消单不计入收款</view>
+    </view>
+    <view class="between risk" wx:if="{{low}}" bindtap="changeTab" data-name="库存">
+      <view><view class="h3">{{low}} 款饮品需要补货</view><view class="mini tiny-top">按近 7 日销量和当前可售库存计算</view></view>
+      <view class="row">去处理<view class="arrow"></view></view>
+    </view>
+    <view class="panel">
+      <view class="between"><view class="h3">饮品销量排行</view><text class="sub">按售出杯数</text></view>
+      <view wx:if="{{!top.length}}" class="sub mtop">此时段暂无销量。</view>
+      <view class="row rank" wx:for="{{top}}" wx:key="id">
+        <text class="pos">{{item.rank}}</text>
+        <image class="rank-photo" mode="aspectFill" src="/assets/{{item.id}}.jpg" />
+        <view class="grow">
+          <view class="between"><text>{{item.name}}</text><text>{{item.cups}} 杯</text></view>
+          <view class="meter"><view class="fill" style="width:{{item.fraction}}%"></view></view>
+        </view>
+      </view>
+      <button wx:if="{{showToggle}}" class="muted mini mtop" bindtap="showRank">{{showAll ? '收起排行' : '查看全部饮品'}}</button>
+    </view>
+  </view>
+  <view wx:if="{{tab === '库存'}}">
+    <view class="stock-head between"><view class="h3">可售库存</view><text class="sub">低库存优先 · {{low}} 款预警</text></view>
+    <view class="sub summary-hint">建议值参考近 7 天加权日销量。样例订单只影响建议，确认入库后才会增加库存。</view>
+    <view wx:for="{{inventory}}" wx:key="id" class="panel supply">
+      <view class="row">
+        <image class="stock-photo" src="/assets/{{item.id}}.jpg" mode="aspectFill" />
+        <view class="grow">
+          <view class="h3">{{item.name}}</view>
+          <view class="sub tiny-top">余 <text class="{{item.low ? 'warm' : ''}}">{{item.stock}}</text> 杯 · 预警线 {{item.threshold}} 杯</view>
+        </view>
+        <button class="small {{item.low ? 'soft' : 'pill'}}" data-id="{{item.id}}" bindtap="edit">{{editId === item.id ? '收起' : '补货'}}</button>
+      </view>
+      <view wx:if="{{item.low}}" class="suggestion">加权日销 {{item.demandText}} 杯　·　建议补入 {{item.suggested}} 杯</view>
+      <view wx:if="{{item.id === editId}}" class="restock">
+        <view class="between">
+          <view class="row"><input type="number" maxlength="2" value="{{quantity}}" class="qty" bindinput="input" /><text>杯</text></view>
+          <button class="action small" bindtap="receive" disabled="{{busy}}">登记入库</button>
+        </view>
+        <view wx:if="{{warning}}" class="mini warm tiny-top">{{warning}}</view>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{tab === '补货记录'}}" class="panel">
+    <view class="h3">本店入库记录</view>
+    <view wx:if="{{!logs.length}}" class="sub mtop">还没有补货记录。进入「库存」可登记到货。</view>
+    <view class="between bill" wx:for="{{logs}}" wx:key="key">
+      <view class="grow"><view>{{item.name}}</view><view class="sub tiny-top">{{item.date}} · 库存 {{item.before}} → {{item.after}}</view></view>
+      <view class="warm h3">+{{item.qty}} 杯</view>
+    </view>
+  </view>
+</view>

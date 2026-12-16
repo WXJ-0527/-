@@ -1,0 +1,13 @@
+.team-heading { margin:12rpx 0 22rpx; }
+.team-heading .icon { margin-right:11rpx; }
+.board { margin-top:30rpx; border:2rpx solid #e4b797; background:linear-gradient(140deg,#fffaf2,#fff); }
+.request { width:100%; height:154rpx; font-size:29rpx; line-height:1.6; }
+.sample { padding:25rpx 28rpx; margin-bottom:16rpx; }
+.sample .arrow { color:#a45026; }
+.alert { padding:23rpx; margin:18rpx 0; background:#fee9df; color:#953819; font-size:25rpx; border-radius:20rpx; }
+.group-line + .group-line { margin-top:29rpx; }
+.change { display:inline-flex; color:#8e491f; background:#fbf0e5; font-size:23rpx; padding:7rpx 12rpx; margin:8rpx 0; border-radius:12rpx; }
+.change .arrow { width:10rpx; height:10rpx; transform:rotate(135deg); margin-top:-4rpx; }
+.amount { font-size:26rpx; font-weight:600; }
+.items .line-image { height:132rpx; width:116rpx; }
+.items .h3 { font-size:28rpx; }

@@ -19,10 +19,17 @@
       <view class="row banner-link">尝一杯<view class="arrow"></view></view>
     </view>
   </view>
-  <view class="ai-entry between" bindtap="pick">
-    <image src="/assets/spark-on.png" class="icon" />
-    <view class="h3">AI 选饮</view><view class="grow">说说口味，帮你挑一杯</view>
-    <view class="arrow"></view>
+  <view class="assistants between">
+    <view class="ai-entry row" bindtap="pick">
+      <image src="/assets/spark-on.png" class="icon" />
+      <view class="grow"><view class="h3">AI 选饮</view><view class="mini">按口味推荐</view></view>
+      <view class="arrow"></view>
+    </view>
+    <view class="group-entry row" bindtap="group">
+      <image src="/assets/cup-on.png" class="icon" />
+      <view class="grow"><view class="h3">多人点单</view><view class="mini">一句话配齐多杯</view></view>
+      <view class="arrow"></view>
+    </view>
   </view>
   <view class="between categories">
     <button wx:for="{{groups}}" wx:key="*this" data-name="{{item}}" bindtap="filter" class="{{group === item ? 'active' : ''}}">{{item}}</button>

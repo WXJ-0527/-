@@ -12,6 +12,7 @@
     </view>
   </view>
   <view wx:if="{{!asked}}">
+    <view class="between panel" bindtap="group"><view class="h3 warm">多人点单</view><view class="row sub">按总预算搭配多杯<view class="arrow"></view></view></view>
     <view class="section-label h3">试试这样问</view>
     <view class="between example" wx:for="{{examples}}" wx:key="*this" bindtap="example" data-text="{{item}}">
       <text>{{item}}</text><view class="arrow"></view>

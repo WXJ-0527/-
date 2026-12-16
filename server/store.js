@@ -3,7 +3,7 @@
 const { mkdirSync } = require('node:fs')
 const { dirname } = require('node:path')
 const { DatabaseSync } = require('node:sqlite')
-const { initialState, reduce } = require('../miniprogram/lib/commerce')
+const { initialState, reduce, effectKey } = require('../miniprogram/lib/commerce')
 
 class ApiError extends Error {
   constructor(status, message) {
@@ -37,6 +37,14 @@ const schema = `
     version INTEGER NOT NULL REFERENCES audit(version)
   ) STRICT;
 
+  -- Keep the v1 checkout table and its order_id constraints intact.
+  CREATE TABLE IF NOT EXISTS effects (
+    request_id TEXT PRIMARY KEY,
+    action TEXT NOT NULL CHECK (action IN ('batchAdd', 'restock')),
+    signature TEXT NOT NULL,
+    version INTEGER NOT NULL UNIQUE REFERENCES audit(version)
+  ) STRICT;
+
   CREATE TRIGGER IF NOT EXISTS audit_no_update BEFORE UPDATE ON audit
     BEGIN SELECT RAISE(ABORT, 'append-only audit'); END;
   CREATE TRIGGER IF NOT EXISTS audit_no_delete BEFORE DELETE ON audit
@@ -58,6 +66,7 @@ function transaction(db, run) {
 }
 
 function receiptFor(action) {
+  if (action.type === 'batchAdd' || action.type === 'restock') return effectKey(action)
   if (action.type !== 'checkout') return null
   const { requestId, couponId = '', note = '' } = action
   if (typeof requestId !== 'string' || !requestId.trim() || requestId.length > 128 ||
@@ -74,8 +83,13 @@ function openStore(filename) {
     db.exec(schema)
     const load = db.prepare('SELECT version, snapshot FROM workspace WHERE id = 1')
     const update = db.prepare('UPDATE workspace SET version = ?, snapshot = ? WHERE id = 1 AND version = ?')
-    const receipt = db.prepare('SELECT signature FROM receipts WHERE request_id = ?')
+    const receipt = db.prepare(`
+      SELECT 'checkout' AS action, signature FROM receipts WHERE request_id = ?
+      UNION ALL
+      SELECT action, signature FROM effects WHERE request_id = ?
+    `)
     const record = db.prepare('INSERT INTO receipts(request_id, order_id, signature, version) VALUES (?, ?, ?, ?)')
+    const effect = db.prepare('INSERT INTO effects(request_id, action, signature, version) VALUES (?, ?, ?, ?)')
     const append = db.prepare('INSERT INTO audit(version, at, action, order_id) VALUES (?, ?, ?, ?)')
     transaction(db, () => {
       if (!load.get()) {
@@ -86,17 +100,18 @@ function openStore(filename) {
 
     function read() {
       const { version, snapshot } = load.get()
-      return { state: JSON.parse(snapshot), version }
+      const state = Object.assign({ stockLog: [], batchReceipts: [] }, JSON.parse(snapshot))
+      return { state, version }
     }
 
     function apply(version, action) {
-      const key = receiptFor(action)
+      const key = domain(() => receiptFor(action))
       return transaction(db, () => {
         const current = read()
-        const prior = key && receipt.get(key.id)
+        const prior = key && receipt.get(key.id, key.id)
         if (prior) {
-          if (prior.signature !== key.signature) {
-            throw new ApiError(409, '此请求编号已经用于不同的下单内容，请重新确认订单。')
+          if (prior.action !== action.type || prior.signature !== key.signature) {
+            throw new ApiError(409, '此请求编号已用于其他操作，请重新确认。')
           }
           // A retry can arrive after another action, even after cancellation.
           // Return the current revision so the client does not roll back its UI.
@@ -106,20 +121,16 @@ function openStore(filename) {
         const now = Date.now()
         const command = { ...action, now }
         if (key) command.requestId = key.id
-        let state
-        try {
-          state = reduce(current.state, command)
-        } catch (error) {
-          if (error.code && !String(error.code).startsWith('ERR_')) throw new ApiError(400, error.message)
-          throw error
-        }
-        const orderId = key ? state.orders.find(order => order.requestId === key.id)?.id : action.orderId
-        if (key && !orderId) throw Error('Checkout did not produce an order')
+        const state = domain(() => reduce(current.state, command))
+        const checkout = action.type === 'checkout'
+        const orderId = checkout ? state.orders.find(order => order.requestId === key.id)?.id : action.orderId
+        if (checkout && !orderId) throw Error('Checkout did not produce an order')
         const next = version + 1
         const result = update.run(next, JSON.stringify(state), version)
         if (result.changes !== 1) throw new ApiError(409, '数据已更新，请刷新后重新确认。')
         append.run(next, now, action.type, orderId ?? null)
-        if (key) record.run(key.id, orderId, key.signature, next)
+        if (checkout) record.run(key.id, orderId, key.signature, next)
+        else if (key) effect.run(key.id, action.type, key.signature, next)
         return { state, version: next }
       })
     }
@@ -127,6 +138,16 @@ function openStore(filename) {
     return { read, apply, close: () => db.close() }
   } catch (error) {
     db.close()
+    throw error
+  }
+}
+
+function domain(run) {
+  try {
+    return run()
+  } catch (error) {
+    if (error.code === 'REQUEST_CONFLICT') throw new ApiError(409, error.message)
+    if (error.code && !String(error.code).startsWith('ERR_')) throw new ApiError(400, error.message)
     throw error
   }
 }
