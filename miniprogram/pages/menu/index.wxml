@@ -1,0 +1,53 @@
+<view class="screen menu {{count ? 'reserve' : ''}}">
+  <view class="between store">
+    <view bindtap="chooseStore" class="grow">
+      <view class="row h2"><image class="store-icon" src="/assets/pin.png" />{{shop.name}}<view class="arrow"></view></view>
+      <view class="sub store-time">到店自取 · 预计 {{shop.minutes}} 分钟出杯</view>
+    </view>
+    <button class="search" bindtap="showSearch" aria-label="搜索饮品"><image class="icon" src="/assets/search.png" /></button>
+  </view>
+  <view wx:if="{{searching}}" class="row search-bar">
+    <input class="grow" bindinput="input" value="{{term}}" placeholder="搜索饮品、原料或口味" maxlength="30" focus="{{searching}}" />
+    <button class="warm" bindtap="showSearch">取消</button>
+  </view>
+  <view wx:if="{{!searching}}" class="banner" data-id="1" bindtap="select">
+    <image class="cover" src="/assets/hero.jpg" mode="aspectFill" />
+    <view class="banner-text">
+      <view class="brandline">DAYBREAK COFFEE</view>
+      <view class="banner-title">生椰拿铁</view>
+      <view class="banner-desc">一口椰香，唤醒清晨</view>
+      <view class="row banner-link">尝一杯<view class="arrow"></view></view>
+    </view>
+  </view>
+  <view class="ai-entry between" bindtap="pick">
+    <image src="/assets/spark-on.png" class="icon" />
+    <view class="h3">AI 选饮</view><view class="grow">说说口味，帮你挑一杯</view>
+    <view class="arrow"></view>
+  </view>
+  <view class="between categories">
+    <button wx:for="{{groups}}" wx:key="*this" data-name="{{item}}" bindtap="filter" class="{{group === item ? 'active' : ''}}">{{item}}</button>
+  </view>
+  <view class="grid">
+    <view wx:for="{{drinkList}}" wx:key="id" class="product" bindtap="select" data-id="{{item.id}}">
+      <image class="coffee" mode="aspectFill" src="/assets/{{item.id}}.jpg" />
+      <view class="item-info">
+        <view class="h3">{{item.name}}</view>
+        <view class="sub item-desc">{{item.tags[0]}} · {{item.tags[1]}}</view>
+        <view class="between item-bottom">
+          <view class="price"><text class="symbol">¥</text>{{item.amount}}</view>
+          <view wx:if="{{item.stock}}" class="add center">+</view>
+          <view wx:if="{{!item.stock}}" class="sub">{{item.taken ? '已加满' : '已售罄'}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{!drinkList.length}}" class="empty sub">没有匹配的饮品，换个口味试试</view>
+  <view wx:if="{{count}}" class="bag between" bindtap="bag">
+    <view class="row">
+      <image src="/assets/bag.png" class="bag-icon" />
+      <view class="bag-count">{{count}} 杯</view>
+      <view class="price"><text class="symbol">¥</text>{{total}}</view>
+    </view>
+    <button>去结算<view class="arrow"></view></button>
+  </view>
+</view>

@@ -1,0 +1,6 @@
+.drink-line { margin-top:32rpx; }
+.note { text-align:right; font-size:26rpx; height:56rpx; margin-left:28rpx; }
+.coupon { background:#f8f7f4; padding:20rpx 24rpx; margin-top:16rpx; border:2rpx solid #f8f7f4; border-radius:18rpx; font-size:25rpx; color:#736c63; }
+.chosen { background:#fff6ed; border-color:#dd936f; color:#973a15; }
+.drink-line .h3 { font-size:27rpx; }
+.drink-line .line-image { width:106rpx; height:106rpx; margin-right:17rpx; }

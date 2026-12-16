@@ -1,0 +1,33 @@
+<view class="screen">
+  <view class="switcher">
+    <button wx:for="{{filters}}" wx:key="*this" class="{{current === item ? 'picked' : ''}}" data-name="{{item}}" bindtap="filter">{{item}}</button>
+  </view>
+  <view wx:if="{{!orders.length}}" class="empty">
+    <image class="empty-icon" src="/assets/receipt-on.png" />
+    <view class="h2">暂无相关订单</view><view class="sub">到菜单选一杯你喜欢的饮品吧。</view>
+    <button class="action" bindtap="backMenu">去点单</button>
+  </view>
+  <view wx:for="{{orders}}" wx:key="id" class="panel">
+    <view class="between">
+      <view class="row h3"><image class="store-icon" src="/assets/pin.png" />{{item.store}}</view>
+      <text class="badge">{{item.status}}</text>
+    </view>
+    <view wx:if="{{item.active}}" class="pickup">
+      <view class="sub">到店自取 · 取餐号</view>
+      <view class="code">{{item.pickupCode}}</view>
+      <view class="mini">{{item.status === '待取餐' ? '饮品已做好，请向店员出示取餐号' : '门店确认出杯后，请凭此号取餐'}}</view>
+    </view>
+    <view wx:for="{{item.lines}}" wx:for-item="line" wx:key="key" class="row mtop">
+      <image class="line-image" src="/assets/{{line.id}}.jpg" mode="aspectFill" />
+      <view class="grow"><view class="h3">{{line.name}}</view><view class="sub tiny-top">{{line.temp}}饮 · {{line.sugar}} × {{line.qty}}</view></view>
+      <text>¥{{line.amountText}}</text>
+    </view>
+    <view wx:if="{{item.note}}" class="sub break mtop">备注 · {{item.note}}</view>
+    <view class="rule"></view>
+    <view class="between"><text class="sub" bindtap="copy" data-id="{{item.id}}">{{item.id}} · {{item.time}}</text><view>{{item.paymentStatus}} <text class="h3">¥{{item.totalText}}</text></view></view>
+    <view wx:if="{{item.active}}" class="order-actions row mtop">
+      <button wx:if="{{item.canCancel}}" class="pill small" data-id="{{item.id}}" bindtap="cancel">取消订单</button>
+      <button class="soft small" bindtap="staff" data-store="{{item.storeId}}">演示门店处理</button>
+    </view>
+  </view>
+</view>

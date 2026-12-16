@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/menu/index",
+    "pages/picker/index",
+    "pages/orders/index",
+    "pages/me/index",
+    "pages/product/index",
+    "pages/checkout/index",
+    "pages/staff/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#fffdf9",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "初醒咖啡",
+    "backgroundColor": "#f7f6f2",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#88827a",
+    "selectedColor": "#ad4721",
+    "backgroundColor": "#fffdf9",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/menu/index",
+        "text": "点单",
+        "iconPath": "assets/cup.png",
+        "selectedIconPath": "assets/cup-on.png"
+      },
+      {
+        "pagePath": "pages/picker/index",
+        "text": "AI 选饮",
+        "iconPath": "assets/spark.png",
+        "selectedIconPath": "assets/spark-on.png"
+      },
+      {
+        "pagePath": "pages/orders/index",
+        "text": "订单",
+        "iconPath": "assets/receipt.png",
+        "selectedIconPath": "assets/receipt-on.png"
+      },
+      {
+        "pagePath": "pages/me/index",
+        "text": "我的",
+        "iconPath": "assets/user.png",
+        "selectedIconPath": "assets/user-on.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

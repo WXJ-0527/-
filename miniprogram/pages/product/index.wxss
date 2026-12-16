@@ -1,0 +1,6 @@
+.product-art { background:#f7e6cc; display:flex; justify-content:center; }
+.drink { height:530rpx; width:100%; background:#f5e7d1; }
+.details { margin-top:-25rpx; border-radius:32rpx 32rpx 0 0; padding:34rpx 34rpx 40rpx; position:relative; background:#fff; }
+.opts { margin:18rpx 0 28rpx; }
+.option { min-width:175rpx; color:#544d45; background:#f6f4f1; height:76rpx; padding:0 30rpx; margin-right:18rpx; border-radius:20rpx; font-size:26rpx; border:2rpx solid #f6f4f1; }
+.selected { border-color:#b9441b; color:#a43f18; background:#fdf3ea; font-weight:650; }

@@ -1,0 +1,47 @@
+<view class="screen reserve">
+  <view wx:if="{{!count}}" class="empty">
+    <view class="h2">购物袋还是空的</view><view class="sub">挑选喜欢的饮品，再来结算。</view>
+    <button class="action" bindtap="backMenu">去点单</button>
+  </view>
+  <view wx:if="{{count}}">
+    <view class="panel" bindtap="chooseStore">
+      <view class="between"><view class="row h2"><image class="store-icon" src="/assets/pin.png" />{{shop.name}}<view class="arrow"></view></view><text class="badge">到店自取</text></view>
+      <view class="sub tiny-top">{{shop.address}} · 约 {{shop.minutes}} 分钟</view>
+    </view>
+    <view class="panel">
+      <view class="between"><view class="h3">已选饮品 · {{count}} 杯</view><button class="sub" bindtap="clear">清空</button></view>
+      <view wx:for="{{lines}}" wx:key="key" class="row drink-line">
+        <image src="/assets/{{item.id}}.jpg" class="line-image" mode="aspectFill" />
+        <view class="grow">
+          <view class="h3">{{item.name}}</view><view class="sub">{{item.temp}}饮 · {{item.sugar}}</view>
+          <view class="tiny-top">¥{{item.amountText}}</view>
+        </view>
+        <view class="stepper">
+          <button bindtap="adjust" data-idx="{{index}}" data-by="-1">−</button>
+          <text>{{item.qty}}</text>
+          <button class="plus" bindtap="adjust" data-idx="{{index}}" data-by="1">+</button>
+        </view>
+      </view>
+      <view class="rule"></view>
+      <view class="row"><view class="h3">备注</view><input class="note grow" placeholder="如需打包，请在此说明" maxlength="100" value="{{note}}" bindinput="note" /></view>
+    </view>
+    <view wx:if="{{coupons.length}}" class="panel">
+      <view class="between"><view class="h3">优惠券</view><text class="sub">每单限一张 · 点击可取消</text></view>
+      <view wx:for="{{coupons}}" wx:key="id" class="between coupon {{couponId === item.id ? 'chosen' : ''}}" data-id="{{item.id}}" bindtap="choose">
+        <view><view class="h3">{{item.label}}</view><text class="mini">{{item.name}}</text></view>
+        <text wx:if="{{!item.ok}}" class="sub">还差 ¥{{item.gap}}</text>
+        <text wx:if="{{item.ok}}">{{couponId === item.id ? '已选择 ✓' : '选择'}}</text>
+      </view>
+    </view>
+    <view class="panel">
+      <view class="between"><text>商品小计</text><text>¥{{subtotal}}</text></view>
+      <view class="between tiny-top"><text>优惠抵扣</text><text class="warm">− ¥{{discount}}</text></view>
+      <view class="rule"></view>
+      <view class="sub">模拟交易，无真实扣费。门店开始制作前可取消订单并退回优惠券。</view>
+    </view>
+    <view class="fixed between">
+      <view><view class="sub">合计</view><view class="price"><text class="symbol">¥</text>{{total}}</view></view>
+      <button class="action" bindtap="pay" disabled="{{busy || submitting}}">模拟支付</button>
+    </view>
+  </view>
+</view>

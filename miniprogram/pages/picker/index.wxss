@@ -1,0 +1,13 @@
+.intro { padding:24rpx 8rpx 38rpx; }
+.intro .icon { margin-right:12rpx; }
+.intro .h1 { margin:24rpx 0 13rpx; }
+.ask { border:2rpx solid #e6b894; box-shadow:0 10rpx 45rpx #7d431509; }
+.question { width:100%; height:150rpx; font-size:31rpx; line-height:1.6; }
+.example { padding:26rpx; border-radius:22rpx; background:#fff; margin-bottom:16rpx; font-size:26rpx; }
+.example .arrow { color:#ac764e; }
+.guide { font-size:27rpx; margin:15rpx 0 24rpx; }
+.result { padding:19rpx; }
+.result-photo { width:176rpx; height:176rpx; border-radius:20rpx; margin-right:25rpx; }
+.result .badge { margin-left:14rpx; }
+.foot { margin:35rpx 6rpx; line-height:1.7; }
+.result .arrow { width:11rpx; height:11rpx; }

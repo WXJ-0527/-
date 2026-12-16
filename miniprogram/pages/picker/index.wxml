@@ -1,0 +1,34 @@
+<view class="screen">
+  <view class="intro">
+    <view class="row brandline"><image class="icon" src="/assets/spark-on.png" /> DAYBREAK AI</view>
+    <view class="h1">今天，想喝点什么？</view>
+    <view class="sub">告诉我预算、温度和口味，看看{{store}}有哪些合适的饮品。</view>
+  </view>
+  <view class="panel ask">
+    <textarea class="question" placeholder="比如，20 元内，来杯少糖的冰咖啡…" value="{{query}}" bindinput="input" maxlength="100" />
+    <view class="between">
+      <button class="muted mini" bindtap="clear">清空</button>
+      <button class="action" bindtap="search">帮我选一杯</button>
+    </view>
+  </view>
+  <view wx:if="{{!asked}}">
+    <view class="section-label h3">试试这样问</view>
+    <view class="between example" wx:for="{{examples}}" wx:key="*this" bindtap="example" data-text="{{item}}">
+      <text>{{item}}</text><view class="arrow"></view>
+    </view>
+  </view>
+  <view wx:if="{{asked}}">
+    <view wx:if="{{constraints.length}}" class="tagrow mtop"><text wx:for="{{constraints}}" wx:key="*this" class="tag">{{item}}</text></view>
+    <view class="guide">{{summary}}</view>
+    <view wx:for="{{results}}" wx:key="id" class="panel row result" data-idx="{{index}}" bindtap="select">
+      <image class="result-photo" mode="aspectFill" src="/assets/{{item.id}}.jpg" />
+      <view class="grow">
+        <view class="row h3">{{item.name}}<text wx:if="{{item.top}}" class="badge">首选</text></view>
+        <view class="sub tiny-top">{{item.reason}}</view>
+        <view class="row warm mini mtop">确认规格<view class="arrow"></view></view>
+      </view>
+    </view>
+    <button class="pill" bindtap="clear">换个口味</button>
+  </view>
+  <view class="sub foot">推荐按本店可选库存和口味匹配生成。若有食物过敏，请先与店员确认配方。</view>
+</view>

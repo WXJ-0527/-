@@ -1,0 +1,32 @@
+<view wx:if="{{product}}" class="reserve">
+  <view class="product-art">
+    <image mode="aspectFit" class="drink" src="/assets/{{product.id}}.jpg" />
+  </view>
+  <view class="details">
+    <view class="between"><view class="h1">{{product.name}}</view>
+      <view class="price warm"><text class="symbol">¥</text>{{product.amount}}</view>
+    </view>
+    <view class="muted tiny-top">{{product.desc}}</view>
+    <view class="tagrow mtop">
+      <text wx:for="{{product.tags}}" wx:key="*this" class="tag">{{item}}</text>
+    </view>
+    <view class="rule"></view>
+    <view class="h3">温度</view>
+    <view class="row opts">
+      <button wx:for="{{product.temps}}" wx:key="*this" class="option {{temp === item ? 'selected' : ''}}" data-option="{{item}}" bindtap="temperature">{{item}}饮</button>
+    </view>
+    <view class="h3">糖度</view>
+    <view class="row opts">
+      <button wx:for="{{product.sugars}}" wx:key="*this" class="option {{sugar === item ? 'selected' : ''}}" data-option="{{item}}" bindtap="sweetness">{{item}}</button>
+    </view>
+    <view class="sub">{{info}}。无糖指不额外加糖，原料可能自带糖分。过敏原请向门店确认。</view>
+    <view class="between mtop">
+      <view><view class="h3">数量</view><view class="sub">本店还可选 {{product.stock}} 杯</view></view>
+      <view class="stepper"><button bindtap="adjust" data-by="-1">−</button><text>{{qty}}</text><button class="plus" bindtap="adjust" data-by="1">+</button></view>
+    </view>
+  </view>
+  <view class="fixed between">
+    <view class="price"><text class="symbol">¥</text>{{price}}</view>
+    <button class="action" bindtap="add" disabled="{{busy || unavailable}}">{{unavailable ? '库存不足' : '加入购物袋'}}</button>
+  </view>
+</view>

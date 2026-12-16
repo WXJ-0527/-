@@ -1,0 +1,34 @@
+<view class="screen">
+  <view class="row welcome">
+    <view class="profile-mark center"><image src="/assets/sun.png" class="sun" /></view>
+    <view class="grow">
+      <view class="h2">初醒体验官</view>
+      <view class="sub tiny-top">演示账号 · {{shop.name}}</view>
+    </view>
+    <button class="pill small" bindtap="orders">订单 {{orderCount}}</button>
+  </view>
+  <view class="between section-label"><view class="h3">我的优惠券</view><text class="sub">{{coupons.length}} 张可用</text></view>
+  <view wx:if="{{!coupons.length}}" class="panel sub">优惠券已全部使用</view>
+  <view class="coupons">
+    <view wx:for="{{coupons}}" wx:key="id" class="coupon" bindtap="backMenu">
+      <view class="warm price"><text class="symbol">¥</text>{{item.amount}}</view>
+      <view class="h3">{{item.name}}</view><view class="mini">满 {{item.min}} 元可用</view>
+    </view>
+  </view>
+  <view class="panel menu-links">
+    <view class="row menu-row" bindtap="chooseStore">
+      <image class="icon" src="/assets/pin.png" /><view class="grow">自取门店</view><text class="sub">{{shop.name}}</text><view class="arrow"></view>
+    </view>
+    <view class="row menu-row" bindtap="staff">
+      <image class="icon" src="/assets/shop.png" /><view class="grow">门店工作台</view><text class="sub">店员演示</text><view class="arrow"></view>
+    </view>
+    <view class="row menu-row" bindtap="mode">
+      <image class="icon" src="/assets/link.png" /><view class="grow">数据模式</view><text class="sub">{{online ? '本机 SQLite' : '离线体验'}}</text><view class="arrow"></view>
+    </view>
+    <view wx:if="{{!online}}" class="row menu-row" bindtap="reset">
+      <image class="icon" src="/assets/refresh.png" /><view class="grow">重置离线演示</view><view class="arrow"></view>
+    </view>
+  </view>
+  <view class="sub about">初醒咖啡 · 面试演示版</view>
+  <view class="sub about">门店、交易和取餐号均为模拟数据</view>
+</view>

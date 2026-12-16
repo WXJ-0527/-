@@ -1,0 +1,20 @@
+{
+  "miniprogramRoot": "miniprogram/",
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "daybreak-coffee",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "minified": true,
+    "postcss": true,
+    "urlCheck": true,
+    "compileHotReLoad": true,
+    "checkInvalidKey": true,
+    "packNpmManually": false
+  },
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  }
+}

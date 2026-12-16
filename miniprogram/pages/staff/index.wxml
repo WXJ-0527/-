@@ -1,0 +1,28 @@
+<view class="screen">
+  <view class="between">
+    <view class="row h2" bindtap="chooseStore">{{shop.name}}<view class="arrow"></view></view>
+    <button class="pill small" bindtap="toOrders">回到顾客端</button>
+  </view>
+  <view class="sub tiny-top">门店演示 · 仅展示本店的模拟订单</view>
+  <view class="summary between">
+    <view><view>净收款（元）</view><view class="metric">{{revenue}}</view></view>
+    <view><view>已售杯数</view><view class="metric">{{cups}}</view></view>
+    <view><view>已完成订单</view><view class="metric">{{done}}</view></view>
+  </view>
+  <view class="h2 section-label">制作队列 · {{open.length}}</view>
+  <view class="panel sub" wx:if="{{!open.length}}">本店暂无待处理订单，可切换门店查看。</view>
+  <view class="panel" wx:for="{{open}}" wx:key="id">
+    <view class="between"><view class="h2">{{item.pickupCode}} <text class="sub">{{item.time}}</text></view><text class="badge">{{item.status}}</text></view>
+    <view class="between mtop" wx:for="{{item.lines}}" wx:for-item="line" wx:key="key">
+      <view><view class="h3">{{line.name}}</view><view class="sub">{{line.temp}}饮 · {{line.sugar}}</view></view>
+      <view class="h3">× {{line.qty}}</view>
+    </view>
+    <view wx:if="{{item.note}}" class="break warm mtop">备注 · {{item.note}}</view>
+    <view class="rule"></view>
+    <view class="between"><view class="sub">{{item.id}}</view><button class="action small" bindtap="advance" data-id="{{item.id}}" disabled="{{busy}}">{{item.next}}</button></view>
+  </view>
+  <view class="h2 section-label">本店可售库存</view>
+  <view class="panel">
+    <view class="between inventory" wx:for="{{inventory}}" wx:key="id"><text>{{item.name}}</text><text>{{item.left}} 杯</text></view>
+  </view>
+</view>

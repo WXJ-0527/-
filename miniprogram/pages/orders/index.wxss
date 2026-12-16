@@ -1,0 +1,5 @@
+.pickup { background:#fdf4e7; border-radius:22rpx; text-align:center; padding:26rpx 12rpx; margin:28rpx 0; color:#754629; }
+.code { font-weight:800; font-size:76rpx; letter-spacing:6rpx; line-height:1.3; color:#753513; }
+.order-actions { justify-content:flex-end; }
+.order-actions button { margin-left:15rpx; }
+.empty-icon { width:85rpx; height:85rpx; margin-bottom:38rpx; }

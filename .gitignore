@@ -1,0 +1,10 @@
+node_modules/
+.data/
+*.sqlite*
+*.log
+.env*
+.DS_Store
+Thumbs.db
+project.private.config.json
+miniprogram/private.js
+coverage/

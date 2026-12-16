@@ -1,0 +1,15 @@
+# 视觉素材
+
+商品图和横幅由内置 imagegen 工具按下列提示生成。通过项目打包流程将九宫格分为九个商品缩略图，并压缩成适合小程序的 JPEG。商品款式与门店场景均为虚构。导航和界面图标用自绘矢量路径导出为 PNG。演示截图来自本项目的浏览器预览。
+
+## 商品图
+
+[商品资源目录](../miniprogram/assets) 中的 `1.jpg` 至 `9.jpg` 按菜单编号对应。
+
+Use case: product-mockup. Create ONE square 1:1 high resolution photographic contact sheet, a precise borderless 3-by-3 grid, three equal columns by three equal rows. Each square has a different artisanal coffee shop drink in a centered clear pretty, unbranded cylindrical elegant tumbler. All 9 drinks are separated, each cup centered within its own tile and completely visible with 12% space all around, no words. Seamless warm ivory neutral studio table backdrop with natural soft diagonal shadows in each tile. Luxurious fresh realistic menu product photos with highlights, tiny condensation, handcrafted ice cubes. Same lightly overhead 15 degree view looking down from front. Keep glass and ingredients away from cell edges, NO gutters. Top left coconut iced latte with white coconut milk and brown espresso marbling with coconut chunk by side. Top middle bright orange black iced americano with a half orange slice on rim and deep black coffee layer. Top right rich green matcha oat latte with green powder on top and distinct pale milk at base. Middle left warm latte in a clear double walled short rounded glass cup with white rosetta art. Center: pure iced black americano ice and dark amber coffee. Middle right: sea salt caramel latte, fluffy white cream with caramel drizzle on tip. Bottom left: peach oolong iced tea, pink peach slices and one green mint leaf. Bottom center: crushed red strawberry puree layered in pink white fresh strawberry milk garnished half strawberry. Bottom right: rich brown sugar oat latte with streaks of dark brown syrup along walls. The nine cells are PRECISELY equal in size. No labels, letters, no watermark, no logos, no person, no straws. Modern bright product advertising photography.
+
+## 横幅
+
+[生椰拿铁横幅](../miniprogram/assets/hero.jpg)
+
+Use case: ads-marketing. Ultra wide horizontal landscape 2.4:1 luxury boutique cafe photographic banner for the hero of an original mobile ordering app, no text. A large gorgeous translucent straight-sided glass of iced coconut latte on the RIGHT side around 75 percent across the image, amber espresso swirls and ice at top and rich bright white milk clouds below, condensation on glass, broken real coconut and small pieces of coconut flesh, a few shiny roasted coffee beans on dark wood around the base, soft bright spring morning sunlight streaming from the right and gorgeous cast shadows, a blurred palm frond shadow in background, soft buttercream beige studio backdrop. Hero glass fully visible, no straw, no label, elegantly styled editorial still life close up. Important leave the entire LEFT HALF nearly empty light warm pale buttery cream negative space for overlaid headline. The backdrop and table fade together with no horizon. Balanced composition, vogue quality, photorealistic, rich latte brown, crisp highlights. No actual writing or logos anywhere, no people.

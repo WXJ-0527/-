@@ -1,0 +1,15 @@
+{
+  "name": "daybreak-coffee",
+  "version": "1.0.0",
+  "private": true,
+  "description": "初醒咖啡 · 原生微信小程序与本地智能选饮",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "evaluate": "node scripts/evaluate.js",
+    "preview": "node scripts/preview.js"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
