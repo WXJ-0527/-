@@ -32,6 +32,6 @@
       <image class="icon" src="/assets/refresh.png" /><view class="grow">重置离线演示</view><view class="arrow"></view>
     </view>
   </view>
-  <view class="sub about">初醒咖啡 · 面试演示版</view>
+  <view class="sub about">初醒咖啡 · 2.0</view>
   <view class="sub about">门店、交易和取餐号均为模拟数据</view>
 </view>
